@@ -129,14 +129,6 @@
   .gauge-card .ghead{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
   .gauge-card .ghead span{font-size:12.5px; color:var(--muted); font-weight:500}
   .gauge-card .pill{font-family:"JetBrains Mono"; font-size:11px; padding:3px 9px; border-radius:999px; background:var(--tint); color:var(--purple)}
-  .gauge-wrap{display:flex; justify-content:center; padding:6px 0 12px}
-  .gscore{font-family:"Poppins"; font-weight:600; font-size:46px; fill:var(--ink)}
-  .gscore-sub{font-family:"Inter"; font-size:12.5px; fill:var(--muted)}
-  .cat-mini{display:grid; gap:6px; margin-top:6px}
-  .cat-mini .bar{height:7px; border-radius:99px; background:#EFEAF6; overflow:hidden; margin-bottom:8px}
-  .cat-mini .bar > i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--teal),var(--purple))}
-  .cat-mini .lab{display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink)}
-  .cat-mini .lab b{font-family:"JetBrains Mono"; font-weight:600; color:var(--purple)}
 
   /* Cards / grids */
   .grid{display:grid; gap:18px}
@@ -304,6 +296,7 @@
   @media (max-width:700px){ .hero .dots{display:none} }
   @media (max-width:600px){
     .indicators{grid-template-columns:1fr}
+    .catalog-grid{grid-template-columns:1fr}
     .wrap{padding:0 20px}
     .block{padding:48px 0}
     h2.title{font-size:25px}
@@ -331,6 +324,23 @@
   .cmd pre code{font-family:"JetBrains Mono"; font-size:12.5px; line-height:1.65; color:#e7ddfb; white-space:pre; background:none; padding:0; border-radius:0}
   .callout.warn{background:#FBF3DD; border-color:#EBD9A6}
   .callout.warn .ci{color:#B07A12}
+  .eqi-overall{display:flex; align-items:center; gap:14px; margin:6px 0 2px}
+  .gbadge-lg{width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"Poppins"; font-weight:700; font-size:23px; color:#9A6B12; background:#FBF3DD; border:3px solid #E6B54A; flex:none}
+  .eqi-grade-name{font-family:"Poppins"; font-weight:600; font-size:18px; color:var(--ink)}
+  .improving{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:#1F7D54; background:#E6F6EE; border-radius:999px; padding:3px 9px; margin-top:5px}
+  .improving svg{width:13px;height:13px}
+  .radar{width:100%; max-width:360px; height:auto; display:block; margin:6px auto 0}
+  .radar-cap{font-size:11.5px; color:var(--muted); text-align:center; margin:4px 0 0; line-height:1.4}
+  .catalog-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:24px}
+  .cat-group{padding:20px}
+  .cg-head{display:flex; align-items:center; gap:11px; margin-bottom:13px}
+  .cg-head b{font-family:"Poppins"; font-weight:600; font-size:15px; color:var(--ink)}
+  .cg-count{margin-left:auto; font-family:"JetBrains Mono"; font-size:11px; color:var(--muted); background:var(--bg-soft); border:1px solid var(--line); border-radius:999px; padding:2px 9px}
+  .cg-ic{width:38px;height:38px;border-radius:10px;background:var(--tint);display:flex;align-items:center;justify-content:center;flex:none}
+  .cg-ic svg{width:19px;height:19px;stroke:var(--purple);fill:none;stroke-width:1.7}
+  .cg-ic.teal{background:var(--tint-teal)} .cg-ic.teal svg{stroke:var(--teal-deep)}
+  .cg-tools{display:flex; flex-wrap:wrap; gap:7px}
+  .tchip{font-size:12.5px; color:var(--ink-soft); background:var(--bg-soft); border:1px solid var(--line); border-radius:7px; padding:4px 10px}
 </style>
 </head>
 <body>
@@ -398,23 +408,12 @@
 
         <div class="gauge-card">
           <div class="ghead"><span>Overall EQI</span><span class="pill">EXAMPLE</span></div>
-          <div class="gauge-wrap">
-            <svg width="216" height="216" viewBox="0 0 216 216" role="img" aria-label="Example overall EQI score of 86 out of 100">
-              <defs><linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38B8B3"/><stop offset="55%" stop-color="#8E2FC0"/><stop offset="100%" stop-color="#A833D3"/>
-              </linearGradient></defs>
-              <circle cx="108" cy="108" r="86" fill="none" stroke="#EFEAF6" stroke-width="16"/>
-              <circle cx="108" cy="108" r="86" fill="none" stroke="url(#arc)" stroke-width="16" stroke-linecap="round"
-                      stroke-dasharray="540.4" stroke-dashoffset="540.4" transform="rotate(-90 108 108)" id="arcCircle"/>
-              <text x="108" y="104" text-anchor="middle" class="gscore">86</text>
-              <text x="108" y="128" text-anchor="middle" class="gscore-sub">/ 100 · Good</text>
-            </svg>
+          <div class="eqi-overall">
+            <div class="gbadge-lg">C</div>
+            <div><div class="eqi-grade-name">Average</div><span class="improving"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 8h4v4"/></svg>Improving</span></div>
           </div>
-          <div class="cat-mini">
-            <div class="lab"><span>Code Quality</span><b>91</b></div><div class="bar"><i style="width:91%"></i></div>
-            <div class="lab"><span>Dependency Security</span><b>78</b></div><div class="bar"><i style="width:78%"></i></div>
-            <div class="lab"><span>Test Coverage</span><b>84</b></div><div class="bar"><i style="width:84%"></i></div>
-          </div>
+          <svg class="radar" viewBox="0 0 340 300" role="img" aria-label="Example EQI radar across seven categories, F at centre to A+ at edge"><polygon points="170.0,128.0 185.6,135.5 189.5,152.5 178.7,166.0 161.3,166.0 150.5,152.5 154.4,135.5" fill="none" stroke="#ECE7F3" stroke-width="1"/><polygon points="170.0,108.0 201.3,123.1 209.0,156.9 187.4,184.0 152.6,184.0 131.0,156.9 138.7,123.1" fill="none" stroke="#ECE7F3" stroke-width="1"/><polygon points="170.0,88.0 216.9,110.6 228.5,161.4 196.0,202.1 144.0,202.1 111.5,161.4 123.1,110.6" fill="none" stroke="#ECE7F3" stroke-width="1"/><polygon points="170.0,68.0 232.5,98.1 248.0,165.8 204.7,220.1 135.3,220.1 92.0,165.8 107.5,98.1" fill="none" stroke="#ECE7F3" stroke-width="1"/><polygon points="170.0,48.0 248.2,85.7 267.5,170.3 213.4,238.1 126.6,238.1 72.5,170.3 91.8,85.7" fill="none" stroke="#D9D9D9" stroke-width="1"/><line x1="170" y1="148" x2="170.0" y2="48.0" stroke="#ECE7F3" stroke-width="1"/><line x1="170" y1="148" x2="248.2" y2="85.7" stroke="#ECE7F3" stroke-width="1"/><line x1="170" y1="148" x2="267.5" y2="170.3" stroke="#ECE7F3" stroke-width="1"/><line x1="170" y1="148" x2="213.4" y2="238.1" stroke="#ECE7F3" stroke-width="1"/><line x1="170" y1="148" x2="126.6" y2="238.1" stroke="#ECE7F3" stroke-width="1"/><line x1="170" y1="148" x2="72.5" y2="170.3" stroke="#ECE7F3" stroke-width="1"/><line x1="170" y1="148" x2="91.8" y2="85.7" stroke="#ECE7F3" stroke-width="1"/><text x="164" y="131.0" text-anchor="end" font-family="Inter" font-size="8" fill="#B4AAC6">D</text><text x="164" y="111.0" text-anchor="end" font-family="Inter" font-size="8" fill="#B4AAC6">C</text><text x="164" y="91.0" text-anchor="end" font-family="Inter" font-size="8" fill="#B4AAC6">B</text><text x="164" y="71.0" text-anchor="end" font-family="Inter" font-size="8" fill="#B4AAC6">A</text><text x="164" y="51.0" text-anchor="end" font-family="Inter" font-size="8" fill="#B4AAC6">A+</text><text x="164" y="151" text-anchor="end" font-family="Inter" font-size="8" fill="#B4AAC6">F</text><polygon points="170.0,148.0 170.0,148.0 267.5,170.3 187.4,184.0 126.6,238.1 150.5,152.5 138.7,123.1" fill="rgba(113,51,174,.18)" stroke="#7133AE" stroke-width="2" stroke-linejoin="round"/><circle cx="170.0" cy="148.0" r="4" fill="#D64B45" stroke="#fff" stroke-width="1.5"/><circle cx="170.0" cy="148.0" r="4" fill="#D64B45" stroke="#fff" stroke-width="1.5"/><circle cx="267.5" cy="170.3" r="4" fill="#2E9E6B" stroke="#fff" stroke-width="1.5"/><circle cx="187.4" cy="184.0" r="4" fill="#F0B429" stroke="#fff" stroke-width="1.5"/><circle cx="126.6" cy="238.1" r="4" fill="#2E9E6B" stroke="#fff" stroke-width="1.5"/><circle cx="150.5" cy="152.5" r="4" fill="#D64B45" stroke="#fff" stroke-width="1.5"/><circle cx="138.7" cy="123.1" r="4" fill="#F0B429" stroke="#fff" stroke-width="1.5"/><text x="170.0" y="28.0" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="10.5" fill="#1A0F2C">CQ <tspan font-weight="700" fill="#D64B45">F</tspan></text><text x="262.3" y="72.4" text-anchor="start" font-family="Poppins" font-weight="600" font-size="10.5" fill="#1A0F2C">DS <tspan font-weight="700" fill="#D64B45">F</tspan></text><text x="285.0" y="177.3" text-anchor="start" font-family="Poppins" font-weight="600" font-size="10.5" fill="#1A0F2C">AS <tspan font-weight="700" fill="#2E9E6B">A+</tspan></text><text x="221.2" y="264.3" text-anchor="start" font-family="Poppins" font-weight="600" font-size="10.5" fill="#1A0F2C">MS <tspan font-weight="700" fill="#F0B429">C</tspan></text><text x="118.8" y="264.3" text-anchor="end" font-family="Poppins" font-weight="600" font-size="10.5" fill="#1A0F2C">ORQ <tspan font-weight="700" fill="#2E9E6B">A+</tspan></text><text x="55.0" y="177.3" text-anchor="end" font-family="Poppins" font-weight="600" font-size="10.5" fill="#1A0F2C">IS <tspan font-weight="700" fill="#D64B45">D</tspan></text><text x="77.7" y="72.4" text-anchor="end" font-family="Poppins" font-weight="600" font-size="10.5" fill="#1A0F2C">TC <tspan font-weight="700" fill="#F0B429">C</tspan></text></svg>
+          <p class="radar-cap">An aggregated grade across all repositories. F at the centre, A+ at the edge — further out is better.</p>
         </div>
       </div>
     </section>
@@ -683,22 +682,16 @@
             <thead><tr><th>Tool</th><th>Category</th><th>Format</th><th>Sample</th></tr></thead>
             <tbody>
               <tr><td><span class="tool">SonarQube</span></td><td class="cat-chip">Code Quality</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1dRmp1Hhmmfqq7jZmybl-puhDxYYqqgZa/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
-              <tr><td><span class="tool">SonarQube HTML</span></td><td class="cat-chip">Code Quality</td><td><span class="fmt html">HTML</span></td><td><a class="sample" href="https://drive.google.com/file/d/17DMjlD-QNuK074jUKWvBUThphjHrS6gJ/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
               <tr><td><span class="tool">Trivy</span></td><td class="cat-chip">Dependency Security</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1p3aD6vV8Xi_VdM2qdAtlN4P0-t4XSget/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
-              <tr><td><span class="tool">Trivy (HTML Auto)</span></td><td class="cat-chip">Dependency Security</td><td><span class="fmt html">HTML</span></td><td><a class="sample" href="https://drive.google.com/file/d/1KK0q-PDa0hTZMiTAh4Rpgsoeff40vIql/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
-              <tr><td><span class="tool">Trivy Dependency HTML</span></td><td class="cat-chip">Dependency Security</td><td><span class="fmt html">HTML</span></td><td><a class="sample" href="https://drive.google.com/file/d/1KK0q-PDa0hTZMiTAh4Rpgsoeff40vIql/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
               <tr><td><span class="tool">OWASP ZAP</span></td><td class="cat-chip">Application Security</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/144jeIwvlxgUFga7_4TXksHZiA0sn9OFR/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
-              <tr><td><span class="tool">OWASP ZAP HTML</span></td><td class="cat-chip">Application Security</td><td><span class="fmt html">HTML</span></td><td><a class="sample" href="https://drive.google.com/file/d/1xG0BeSet5jYFGajknmFDZ4iTSsqq9kw2/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
               <tr><td><span class="tool">OSV</span></td><td class="cat-chip">Dependency Security</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1sYZzzdJK9lYwY-ZdX6muziFbhHIoy7p7/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
               <tr><td><span class="tool">npm audit</span></td><td class="cat-chip">Dependency Security</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1j-pP_cBFo5Faek58P5M25fIy3s9nF-Wf/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
               <tr><td><span class="tool">Gitleaks</span></td><td class="cat-chip">Application Security</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1rC2Bz7K39tBjYo8wdvbnaWtAzeZQ5vlZ/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
-              <tr><td><span class="tool">OWASP Dependency Check</span></td><td class="cat-chip">Dependency Security</td><td><span class="fmt html">HTML</span></td><td><a class="sample" href="https://drive.google.com/file/d/1xG0BeSet5jYFGajknmFDZ4iTSsqq9kw2/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
-              <tr><td><span class="tool">Jest (JSON Coverage)</span></td><td class="cat-chip">Test Coverage &amp; Effectiveness</td><td><span class="fmt json">JSON</span></td><td><span class="nosample">—</span></td></tr>
-              <tr><td><span class="tool">Jest (Istanbul HTML)</span></td><td class="cat-chip">Test Coverage &amp; Effectiveness</td><td><span class="fmt html">HTML</span></td><td><a class="sample" href="https://drive.google.com/file/d/1dj0GA3g3zIj5gfpxbRXMYa1Hi4DWRezS/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
+              <tr><td><span class="tool">OWASP Dependency Check</span></td><td class="cat-chip">Dependency Security</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1vMJ1SV9eXcRtDPjhH4RwdBF9Hc0RKt7L/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
               <tr><td><span class="tool">Nikto</span></td><td class="cat-chip">Application Security</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1JcIAUdfHllzkqochDA9njKPbaz3AjnoC/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
-              <tr><td><span class="tool">MobSF</span></td><td class="cat-chip">Mobile Security</td><td><span class="fmt json">JSON</span></td><td><span class="nosample">—</span></td></tr>
-              <tr><td><span class="tool">MobSF</span></td><td class="cat-chip">Mobile Security</td><td><span class="fmt pdf">PDF</span></td><td><a class="sample" href="https://drive.google.com/file/d/1Md0ufPAagQ8g073KTYH6sMCkWb9uAzl1/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
-              <tr><td><span class="tool">Sentry</span></td><td class="cat-chip">Observability</td><td><span class="fmt json">JSON</span></td><td><span class="nosample">—</span></td></tr>
+              <tr><td><span class="tool">MobSF</span></td><td class="cat-chip">Mobile Security</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1h9uRoKjzjXBP-fOfvIEf2fPKueka7ODu/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
+              <tr><td><span class="tool">Jest</span></td><td class="cat-chip">Test Coverage &amp; Effectiveness</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1A7I5_c-s1InerAnZBpf6en-gUzR4lD5V/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
+              <tr><td><span class="tool">Sentry</span></td><td class="cat-chip">Observability</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1btTYK7piwXQtZspKG74MqGUPiYP6-Yi6/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
               <tr><td><span class="tool">Datadog</span></td><td class="cat-chip">Observability</td><td><span class="fmt json">JSON</span></td><td><span class="nosample">—</span></td></tr>
               <tr><td><span class="tool">New Relic</span></td><td class="cat-chip">Observability</td><td><span class="fmt json">JSON</span></td><td><span class="nosample">—</span></td></tr>
             </tbody>
@@ -709,12 +702,21 @@
           <div class="table-wrap"><div class="table-scroll"><table>
             <thead><tr><th>Tool</th><th>Category</th><th>Format</th><th>Sample</th></tr></thead>
             <tbody>
-              <tr><td><span class="tool">Prowler</span></td><td class="cat-chip">Infrastructure Security</td><td><span class="fmt html">HTML</span></td><td><a class="sample" href="https://drive.google.com/file/d/1ehLI1wIrDCJN7pAawTxdbobq6IsU6S2Y/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
-              <tr><td><span class="tool">Prowler JSON</span></td><td class="cat-chip">Infrastructure Security</td><td><span class="fmt json">JSON</span></td><td><span class="nosample">—</span></td></tr>
-              <tr><td><span class="tool">Kube-bench</span></td><td class="cat-chip">Infrastructure Security</td><td><span class="fmt json">JSON</span></td><td><span class="nosample">—</span></td></tr>
-              <tr><td><span class="tool">QA · EQI Dashboard (Advanced Parser)</span></td><td class="cat-chip">Test Coverage &amp; Effectiveness</td><td><span class="fmt html">HTML</span></td><td><a class="sample" href="https://drive.google.com/file/d/1FCn8VVeaYZH93Q28_qmhDM81wNSjKWHB/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
+              <tr><td><span class="tool">Prowler</span></td><td class="cat-chip">Infrastructure Security</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1J-AXZKBd1IuGlDhjC7Nz8xjX2_s_2ch1/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
+              <tr><td><span class="tool">Checkov</span></td><td class="cat-chip">Infrastructure Security</td><td><span class="fmt json">JSON</span></td><td><a class="sample" href="https://drive.google.com/file/d/1Ufq37Z191XxMqiYZDpdCXXjC94aysT9x/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
+              <tr><td><span class="tool">QA · EQI Dashboard (Advanced Parser)</span></td><td class="cat-chip">Test Coverage &amp; Effectiveness</td><td><span class="fmt html">HTML</span></td><td><a class="sample" href="https://drive.google.com/file/d/1t5FFsA-7jV4kxAdJBd_7ZWhUw3WwNXSN/view?usp=sharing" target="_blank" rel="noopener">Sample ↗</a></td></tr>
             </tbody>
           </table></div></div>
+        </div>
+        <h3 class="sub-h" style="margin-top:46px">Full tool catalog</h3>
+        <p class="sub-p">Every tool EQI recognizes out of the box, grouped by category. The table above covers the formats and sample files for manual upload; a CI/CD pipeline can report from any tool below.</p>
+        <div class="catalog-grid">
+          <div class="card cat-group"><div class="cg-head"><span class="cg-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span><b>Code Quality</b><span class="cg-count">6</span></div><div class="cg-tools"><span class="tchip">SonarQube</span><span class="tchip">Pylint</span><span class="tchip">PMD</span><span class="tchip">ESLint</span><span class="tchip">Checkstyle</span><span class="tchip">AppSweep</span></div></div>
+          <div class="card cat-group"><div class="cg-head"><span class="cg-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span><b>Application Security</b><span class="cg-count">6</span></div><div class="cg-tools"><span class="tchip">Zap</span><span class="tchip">Trivy</span><span class="tchip">OWASP ZAP</span><span class="tchip">GitLeaks</span><span class="tchip">Burp Suite</span><span class="tchip">Arachni</span></div></div>
+          <div class="card cat-group"><div class="cg-head"><span class="cg-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Dependency Security</b><span class="cg-count">6</span></div><div class="cg-tools"><span class="tchip">Snyk</span><span class="tchip">OWASP Dependency Check</span><span class="tchip">OSV</span><span class="tchip">npm-audit</span><span class="tchip">Mend</span><span class="tchip">Dependabot</span></div></div>
+          <div class="card cat-group"><div class="cg-head"><span class="cg-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span><b>Observability & Runtime Quality</b><span class="cg-count">2</span></div><div class="cg-tools"><span class="tchip">Sentry</span><span class="tchip">Datadog</span></div></div>
+          <div class="card cat-group"><div class="cg-head"><span class="cg-ic"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><b>Mobile Security</b><span class="cg-count">1</span></div><div class="cg-tools"><span class="tchip">MobSF</span></div></div>
+          <div class="card cat-group"><div class="cg-head"><span class="cg-ic teal"><svg viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3 8-8"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></span><b>Test Coverage</b><span class="cg-count">3</span></div><div class="cg-tools"><span class="tchip">JUnit</span><span class="tchip">Jest</span><span class="tchip">JaCoCo</span></div></div>
         </div>
       </div>
     </section>
@@ -786,7 +788,7 @@
             <div class="ico teal"><svg viewBox="0 0 24 24"><path d="M5 21V7l7-4 7 4v14"/><path d="M5 21h14M10 13h4M10 17h4"/></svg></div>
             <span class="lvl-badge lvl-proj">Project</span>
             <h3 style="margin-top:12px">Infrastructure Security</h3>
-            <p>Cloud and cluster posture and misconfigurations. <span class="mono" style="font-size:12px;color:var(--teal-deep)">Prowler · Kube-bench</span></p>
+            <p>Cloud and cluster posture and misconfigurations. <span class="mono" style="font-size:12px;color:var(--teal-deep)">Prowler · Checkov</span></p>
           </div>
           <div class="card">
             <div class="ico teal"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div>
@@ -821,11 +823,12 @@
             </svg>
           </div>
           <div class="grades">
-            <div class="grade-row g-green"><span class="grade-badge">A</span><div><h4>Excellent</h4><span class="grade-sub">Grade A</span></div><span class="grade-range">90–100</span></div>
-            <div class="grade-row g-green"><span class="grade-badge">B</span><div><h4>Good</h4><span class="grade-sub">Grade B</span></div><span class="grade-range">75–89</span></div>
-            <div class="grade-row g-yellow"><span class="grade-badge">C</span><div><h4>Fair</h4><span class="grade-sub">Grade C</span></div><span class="grade-range">60–74</span></div>
-            <div class="grade-row g-red"><span class="grade-badge">D</span><div><h4>Needs improvement</h4><span class="grade-sub">Grade D</span></div><span class="grade-range">40–59</span></div>
-            <div class="grade-row g-red"><span class="grade-badge">F</span><div><h4>Critical</h4><span class="grade-sub">Grade F</span></div><span class="grade-range">Below 40</span></div>
+            <div class="grade-row g-green"><span class="grade-badge">A+</span><div><h4>Excellent</h4><span class="grade-sub">Grade A+</span></div><span class="grade-range">90–100</span></div>
+            <div class="grade-row g-green"><span class="grade-badge">A</span><div><h4>Very good</h4><span class="grade-sub">Grade A</span></div><span class="grade-range">80–90</span></div>
+            <div class="grade-row g-yellow"><span class="grade-badge">B</span><div><h4>Good</h4><span class="grade-sub">Grade B</span></div><span class="grade-range">70–80</span></div>
+            <div class="grade-row g-yellow"><span class="grade-badge">C</span><div><h4>Average</h4><span class="grade-sub">Grade C</span></div><span class="grade-range">60–70</span></div>
+            <div class="grade-row g-red"><span class="grade-badge">D</span><div><h4>Needs improvement</h4><span class="grade-sub">Grade D</span></div><span class="grade-range">50–60</span></div>
+            <div class="grade-row g-red"><span class="grade-badge">F</span><div><h4>Failed</h4><span class="grade-sub">Grade F</span></div><span class="grade-range">0–50</span></div>
           </div>
         </div>
 
